@@ -22,3 +22,5 @@ add_library(lc_net STATIC src/net.c)
 if(WIN32)
   target_link_libraries(lc_net PUBLIC ws2_32)
 endif()
+
+add_library(lc_core STATIC src/protocol.c src/line_buffer.c)
