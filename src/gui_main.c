@@ -280,7 +280,8 @@ static void toggle_server(void)
     wchar_t path[MAX_PATH];
     wchar_t command[MAX_PATH + 64];
     wchar_t *slash;
-    STARTUPINFOW startup = { .cb = sizeof startup };
+    STARTUPINFOW startup = { .cb = sizeof startup, .dwFlags = STARTF_USESHOWWINDOW,
+                             .wShowWindow = SW_SHOWMINNOACTIVE };  /* keep the GUI on top */
     PROCESS_INFORMATION process;
     long port;
 
