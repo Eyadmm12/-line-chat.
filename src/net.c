@@ -12,8 +12,10 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #define SEND_FLAGS MSG_NOSIGNAL
+typedef size_t io_len;
 #else
 #define SEND_FLAGS 0
+typedef int io_len;
 #endif
 
 int net_init(void)
@@ -189,7 +191,7 @@ net_socket net_connect(const char *host, uint16_t port, int timeout_ms)
 
 int net_recv(net_socket s, char *buf, size_t len)
 {
-    int n = (int)recv(s, buf, (int)len, 0);
+    int n = (int)recv(s, buf, (io_len)len, 0);
 
     if (n >= 0) {
         return n;
@@ -199,7 +201,7 @@ int net_recv(net_socket s, char *buf, size_t len)
 
 int net_send(net_socket s, const char *buf, size_t len)
 {
-    int n = (int)send(s, buf, (int)len, SEND_FLAGS);
+    int n = (int)send(s, buf, (io_len)len, SEND_FLAGS);
 
     if (n >= 0) {
         return n;
