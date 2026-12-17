@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.16)
+project(line_chat VERSION 1.0 LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion
+                    -Wstrict-prototypes -Wmissing-prototypes -Werror)
+if(WIN32)
+  add_compile_definitions(_WIN32_WINNT=0x0A00 __USE_MINGW_ANSI_STDIO=1)
+  add_link_options(-static)
+else()
+  add_compile_definitions(_POSIX_C_SOURCE=200809L)
+endif()
+include_directories(${CMAKE_SOURCE_DIR}/include)
