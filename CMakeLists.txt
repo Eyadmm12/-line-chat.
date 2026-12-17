@@ -25,3 +25,8 @@ endif()
 
 add_library(lc_core STATIC src/protocol.c src/line_buffer.c src/ring_buffer.c
             src/history.c src/nick_table.c src/scheduler.c)
+
+add_library(lc_server STATIC src/server.c src/commands.c)
+target_link_libraries(lc_server PUBLIC lc_core lc_net)
+add_executable(chat_server src/server_main.c)
+target_link_libraries(chat_server PRIVATE lc_server)
