@@ -23,4 +23,5 @@ if(WIN32)
   target_link_libraries(lc_net PUBLIC ws2_32)
 endif()
 
-add_library(lc_core STATIC src/protocol.c src/line_buffer.c)
+add_library(lc_core STATIC src/protocol.c src/line_buffer.c src/ring_buffer.c
+            src/history.c src/nick_table.c src/scheduler.c)
