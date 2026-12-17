@@ -17,3 +17,8 @@ else()
   add_compile_definitions(_POSIX_C_SOURCE=200809L)
 endif()
 include_directories(${CMAKE_SOURCE_DIR}/include)
+
+add_library(lc_net STATIC src/net.c)
+if(WIN32)
+  target_link_libraries(lc_net PUBLIC ws2_32)
+endif()
