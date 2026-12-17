@@ -9,7 +9,11 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion
-                    -Wstrict-prototypes -Wmissing-prototypes -Werror)
+                    -Wstrict-prototypes -Wmissing-prototypes)
+option(LC_WERROR "Treat warnings as errors" ON)
+if(LC_WERROR)
+  add_compile_options(-Werror)
+endif()
 if(WIN32)
   add_compile_definitions(_WIN32_WINNT=0x0A00 __USE_MINGW_ANSI_STDIO=1)
   add_link_options(-static)
